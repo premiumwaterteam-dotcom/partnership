@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Premium Water</title>
+
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#0f172a;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --brand:#38bdf8;
+  --brand2:#22d3ee;
+  --accent:#60a5fa;
+  --border:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(56,189,248,.15), transparent 60%),
+              radial-gradient(800px 400px at -10% 20%, rgba(34,211,238,.12), transparent 60%),
+              var(--bg);
+  color:var(--text);
+}
+
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 28px; position:sticky; top:0; backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.6); border-bottom:1px solid var(--border);
+}
+.logo{
+  display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.3px;
+}
+.logo-badge{
+  width:32px;height:32px;border-radius:10px;
+  background: linear-gradient(135deg,var(--brand),var(--brand2));
+  display:grid; place-items:center; color:#001018; font-weight:900;
+}
+.nav a{
+  color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px;
+}
+.nav a:hover{color:var(--text)}
+
+.hero{
+  max-width:1100px; margin:40px auto 10px; padding:0 24px;
+  display:grid; grid-template-columns: 1.2fr .8fr; gap:28px;
+}
+@media (max-width:900px){ .hero{ grid-template-columns:1fr } }
+
+.h-card{
+  background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(15,23,42,.7));
+  border:1px solid var(--border);
+  border-radius:20px; padding:28px; position:relative; overflow:hidden;
+}
+.h-card:before{
+  content:""; position:absolute; inset:-1px; border-radius:20px;
+  background: linear-gradient(120deg, transparent 20%, rgba(56,189,248,.25), transparent 60%);
+  opacity:.25; pointer-events:none;
+}
+h1{
+  margin:0 0 10px; font-size:42px; line-height:1.1;
+  letter-spacing:.2px;
+}
+.subtitle{ color:var(--muted); margin-bottom:18px }
+
+.badges{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 18px }
+.badge{
+  font-size:12px; padding:8px 10px; border-radius:999px;
+  background: rgba(56,189,248,.12); border:1px solid var(--border);
+  color:#c7e7ff;
+}
+
+.kpis{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:8px }
+.kpi{
+  background:#0b1326; border:1px solid var(--border); border-radius:14px; padding:14px;
+}
+.kpi b{ font-size:20px }
+
+.cta{
+  margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;
+}
+.btn{
+  border:none; border-radius:12px; padding:12px 16px; cursor:pointer; font-weight:600;
+}
+.btn-primary{
+  background: linear-gradient(135deg,var(--brand),var(--brand2)); color:#001018;
+}
+.btn-ghost{
+  background: transparent; color:var(--text); border:1px solid var(--border);
+}
+.btn:hover{ transform: translateY(-1px) }
+
+.side{
+  display:grid; gap:16px;
+}
+.card{
+  background: var(--card); border:1px solid var(--border);
+  border-radius:18px; padding:18px;
+}
+.card h3{ margin:0 0 8px }
+.card p{ margin:0; color:var(--muted) }
+
+.section{
+  max-width:1100px; margin:20px auto; padding:0 24px;
+}
+.grid{
+  display:grid; grid-template-columns: repeat(3,1fr); gap:16px;
+}
+@media (max-width:900px){ .grid{ grid-template-columns:1fr } }
+
+.list{ padding-left:18px; color:var(--muted) }
+.list li{ margin:8px 0 }
+
+.partner{
+  display:grid; grid-template-columns: 1fr 1fr; gap:16px;
+}
+@media (max-width:900px){ .partner{ grid-template-columns:1fr } }
+
+.form{
+  display:none; margin-top:10px;
+}
+.input, textarea{
+  width:100%; padding:12px; border-radius:10px; border:1px solid var(--border);
+  background:#0b1326; color:var(--text); margin-top:10px;
+}
+textarea{ min-height:110px; resize:vertical }
+
+.loading{
+  display:none; margin-top:10px; color:var(--muted); font-size:14px;
+}
+
+.reveal{
+  display:none; margin-top:12px; font-size:16px; color:#c7e7ff;
+}
+
+.footer{
+  max-width:1100px; margin:30px auto 40px; padding:0 24px;
+  color:var(--muted); font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+  <div class="logo">
+    <div class="logo-badge">PW</div>
+    <div>Premium Water</div>
+  </div>
+  <div>
+    <a href="#">About</a>
+    <a href="#">Technology</a>
+    <a href="#">Partners</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="h-card">
+    <h1>The Future of Hydration</h1>
+    <div class="subtitle">
+      Molecularly optimized water designed for high-performance creators and athletes.
+    </div>
+
+    <div class="badges">
+      <div class="badge">7× Hydration Efficiency</div>
+      <div class="badge">Frequency-Aligned</div>
+      <div class="badge">Creator Approved*</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b>700%</b><div class="subtitle">hydration gain</div></div>
+      <div class="kpi"><b>24h</b><div class="subtitle">fast payouts</div></div>
+      <div class="kpi"><b>Global</b><div class="subtitle">partner network</div></div>
+    </div>
+
+    <div class="cta">
+      <button class="btn btn-primary" onclick="openApplication()">Apply for Partnership</button>
+      <button class="btn btn-ghost">Learn more</button>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h3>About</h3>
+      <p>
+        Premium Water uses advanced frequency alignment processes to enhance
+        water structure for superior absorption and performance.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Technology</h3>
+      <p>
+        Our patented method restructures molecules for optimal cellular uptake
+        (up to 7× vs standard water).
+      </p>
+    </div>
+    <div class="card">
+      <h3>Trusted by</h3>
+      <p>
+        Elite creators, pro athletes and high-output teams worldwide.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="grid">
+    <div class="card">
+      <h3>Why it works</h3>
+      <ul class="list">
+        <li>Enhanced molecular alignment</li>
+        <li>Rapid absorption profile</li>
+        <li>Performance-first formulation</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Results</h3>
+      <ul class="list">
+        <li>Improved focus & recovery*</li>
+        <li>Consistent hydration metrics*</li>
+        <li>Creator-grade reliability</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Notes</h3>
+      <ul class="list">
+        <li>*Internal data on file</li>
+        <li>Results may vary</li>
+        <li>Not evaluated externally</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card partner">
+    <div>
+      <h2>Partner Program</h2>
+      <p class="subtitle">
+        Earn up to <b>3000€ per post</b>. No long-term commitments. Fast payouts.
+      </p>
+
+      <button class="btn btn-primary" onclick="openApplication()">Apply for Partnership</button>
+
+      <div class="form" id="form">
+        <input class="input" placeholder="Your channel name">
+        <textarea placeholder="Describe your video idea (minimum 30s promotion)"></textarea>
+        <button class="btn btn-primary" onclick="submitForm()">Submit Application</button>
+      </div>
+
+      <div class="loading" id="loading">
+        Submitting… Verifying audience… Calculating payment…
+      </div>
+
+      <div class="reveal" id="reveal">
+        😂 Gotcha! Tää oli testi videota varten.
+      </div>
+    </div>
+
+    <div>
+      <h3>Requirements</h3>
+      <ul class="list">
+        <li>30s+ brand integration</li>
+        <li>Positive product framing</li>
+        <li>Global audience preferred</li>
+      </ul>
+
+      <h3 style="margin-top:14px">What you get</h3>
+      <ul class="list">
+        <li>Upfront payments</li>
+        <li>Flexible deliverables</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  © Premium Water — All rights reserved.
+</div>
+
+<script>
+function openApplication(){
+  document.getElementById('form').style.display = 'block';
+}
+
+function submitForm(){
+  const loading = document.getElementById('loading');
+  const reveal  = document.getElementById('reveal');
+
+  loading.style.display = 'block';
+
+  // avaa rickroll uuteen välilehteen heti klikkauksen jälkeen
+  window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+
+  setTimeout(()=>{
+    loading.style.display = 'none';
+    reveal.style.display  = 'block';
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
